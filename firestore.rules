@@ -1,0 +1,99 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Connectivity health-check document used by client SDK startup verification
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // Public developer profile summaries (only when explicitly enabled by owner)
+    // Collection listing is disabled to prevent scraping; individual reads require isPublic == true.
+    match /developerProfiles/{username} {
+      allow get: if isValidId(username) && resource.data.isPublic == true;
+      allow list: if false;
+      allow write: if false;
+    }
+
+    // Public achievement catalog definitions (read-only single-doc lookup)
+    match /achievements/{achievementId} {
+      allow get: if isValidId(achievementId);
+      allow list: if false;
+      allow write: if false;
+    }
+
+    // Server-only collections (accessed exclusively via Firebase Admin SDK with Auth.js session checks)
+    match /users/{userId} {
+      allow read, write: if false;
+    }
+
+    match /githubConnections/{userId} {
+      allow read, write: if false;
+    }
+
+    match /repositories/{repoId} {
+      allow read, write: if false;
+    }
+
+    match /repositoryLanguages/{langId} {
+      allow read, write: if false;
+    }
+
+    match /contributionSnapshots/{snapshotId} {
+      allow read, write: if false;
+    }
+
+    match /contributionDays/{dayId} {
+      allow read, write: if false;
+    }
+
+    match /activityEvents/{eventId} {
+      allow read, write: if false;
+    }
+
+    match /developerMetrics/{userId} {
+      allow read, write: if false;
+    }
+
+    match /userAchievements/{uaId} {
+      allow read, write: if false;
+    }
+
+    match /aiInsights/{insightId} {
+      allow read, write: if false;
+    }
+
+    match /generatedCards/{cardId} {
+      allow read, write: if false;
+    }
+
+    match /cardConfigurations/{configId} {
+      allow read, write: if false;
+    }
+
+    match /syncJobs/{jobId} {
+      allow read, write: if false;
+    }
+
+    match /apiKeys/{keyId} {
+      allow read, write: if false;
+    }
+
+    match /auditLogs/{logId} {
+      allow read, write: if false;
+    }
+
+    match /userPrivacySettings/{userId} {
+      allow read, write: if false;
+    }
+  }
+}

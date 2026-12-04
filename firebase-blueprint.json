@@ -1,0 +1,406 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated CommitX user account linked via Auth.js GitHub OAuth.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "githubId": { "type": "string", "maxLength": 64 },
+        "username": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "avatarUrl": { "type": "string", "maxLength": 512 },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "githubId", "username", "createdAt", "updatedAt"]
+    },
+    "DeveloperProfile": {
+      "title": "DeveloperProfile",
+      "description": "Publicly addressable developer profile summary governed by user privacy settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "username": { "type": "string", "maxLength": 64 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "bio": { "type": "string", "maxLength": 500 },
+        "avatarUrl": { "type": "string", "maxLength": 512 },
+        "githubUrl": { "type": "string", "maxLength": 256 },
+        "location": { "type": "string", "maxLength": 120 },
+        "company": { "type": "string", "maxLength": 120 },
+        "blog": { "type": "string", "maxLength": 256 },
+        "followers": { "type": "integer" },
+        "following": { "type": "integer" },
+        "publicReposCount": { "type": "integer" },
+        "isPublic": { "type": "boolean" },
+        "timezone": { "type": "string", "maxLength": 64 },
+        "lastSyncedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "isPublic", "updatedAt"]
+    },
+    "GitHubConnection": {
+      "title": "GitHubConnection",
+      "description": "Encrypted GitHub OAuth token and scope metadata stored server-side only.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "githubUserId": { "type": "string", "maxLength": 64 },
+        "username": { "type": "string", "maxLength": 64 },
+        "encryptedAccessToken": { "type": "string", "maxLength": 2048 },
+        "iv": { "type": "string", "maxLength": 64 },
+        "authTag": { "type": "string", "maxLength": 64 },
+        "scopes": { "type": "string", "maxLength": 256 },
+        "includePrivateRepos": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["connected", "revoked", "expired"] },
+        "connectedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "githubUserId", "username", "encryptedAccessToken", "iv", "authTag", "status"]
+    },
+    "Repository": {
+      "title": "Repository",
+      "description": "Normalized GitHub repository metadata for health analytics.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "username": { "type": "string", "maxLength": 64 },
+        "githubRepoId": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 150 },
+        "fullName": { "type": "string", "maxLength": 256 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "htmlUrl": { "type": "string", "maxLength": 512 },
+        "isPrivate": { "type": "boolean" },
+        "isFork": { "type": "boolean" },
+        "isArchived": { "type": "boolean" },
+        "primaryLanguage": { "type": "string", "maxLength": 64 },
+        "stargazersCount": { "type": "integer" },
+        "forksCount": { "type": "integer" },
+        "openIssuesCount": { "type": "integer" },
+        "openPrsCount": { "type": "integer" },
+        "pushedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "username", "name", "fullName", "isPrivate"]
+    },
+    "RepositoryLanguage": {
+      "title": "RepositoryLanguage",
+      "description": "Byte-level language distribution for a repository.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "repositoryId": { "type": "string", "maxLength": 128 },
+        "language": { "type": "string", "maxLength": 64 },
+        "color": { "type": "string", "maxLength": 16 },
+        "bytes": { "type": "integer" },
+        "percentage": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "repositoryId", "language", "bytes"]
+    },
+    "ContributionSnapshot": {
+      "title": "ContributionSnapshot",
+      "description": "Annual normalized summary of GitHub contributions and streaks.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "username": { "type": "string", "maxLength": 64 },
+        "year": { "type": "integer" },
+        "totalContributions": { "type": "integer" },
+        "commitContributions": { "type": "integer" },
+        "pullRequestContributions": { "type": "integer" },
+        "issueContributions": { "type": "integer" },
+        "reviewContributions": { "type": "integer" },
+        "restrictedContributions": { "type": "integer" },
+        "currentStreak": { "type": "integer" },
+        "longestStreak": { "type": "integer" },
+        "activeDays": { "type": "integer" },
+        "timezone": { "type": "string", "maxLength": 64 },
+        "syncedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "username", "year", "totalContributions"]
+    },
+    "ContributionDay": {
+      "title": "ContributionDay",
+      "description": "Daily GitHub contribution calendar entry in ISO YYYY-MM-DD.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "username": { "type": "string", "maxLength": 64 },
+        "date": { "type": "string", "maxLength": 10 },
+        "year": { "type": "integer" },
+        "count": { "type": "integer" },
+        "level": { "type": "integer" },
+        "weekday": { "type": "integer" }
+      },
+      "required": ["id", "userId", "username", "date", "year", "count", "level"]
+    },
+    "ActivityEvent": {
+      "title": "ActivityEvent",
+      "description": "Deduplicated chronological GitHub activity event for Growth Timeline.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "username": { "type": "string", "maxLength": 64 },
+        "eventType": { "type": "string", "enum": ["push", "pull_request", "issue", "release", "create_repo", "achievement", "milestone"] },
+        "title": { "type": "string", "maxLength": 240 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "repoName": { "type": "string", "maxLength": 256 },
+        "isPrivate": { "type": "boolean" },
+        "occurredAt": { "type": "string", "format": "date-time" },
+        "year": { "type": "integer" }
+      },
+      "required": ["id", "userId", "username", "eventType", "title", "occurredAt"]
+    },
+    "DeveloperMetric": {
+      "title": "DeveloperMetric",
+      "description": "Cached aggregated metrics and transparent explainable activity score.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "username": { "type": "string", "maxLength": 64 },
+        "totalStars": { "type": "integer" },
+        "totalForks": { "type": "integer" },
+        "publicRepos": { "type": "integer" },
+        "totalContributions": { "type": "integer" },
+        "currentStreak": { "type": "integer" },
+        "longestStreak": { "type": "integer" },
+        "activeDays": { "type": "integer" },
+        "activityIndex": { "type": "number" },
+        "mostActiveWeekday": { "type": "string", "maxLength": 16 },
+        "mostActiveMonth": { "type": "string", "maxLength": 16 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "updatedAt"]
+    },
+    "Achievement": {
+      "title": "Achievement",
+      "description": "Verifiable achievement catalog definition.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 300 },
+        "icon": { "type": "string", "maxLength": 64 },
+        "criteria": { "type": "string", "maxLength": 200 },
+        "rarity": { "type": "string", "enum": ["Common", "Uncommon", "Rare", "Epic", "Legendary"] },
+        "category": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "name", "description", "criteria", "rarity"]
+    },
+    "UserAchievement": {
+      "title": "UserAchievement",
+      "description": "Deduplicated unlocked achievement record for a developer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "username": { "type": "string", "maxLength": 64 },
+        "achievementId": { "type": "string", "maxLength": 64 },
+        "unlockedAt": { "type": "string", "format": "date-time" },
+        "evidenceValue": { "type": "number" }
+      },
+      "required": ["id", "userId", "username", "achievementId", "unlockedAt"]
+    },
+    "AIInsight": {
+      "title": "AIInsight",
+      "description": "Server-generated Gemini AI developer insight report.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "username": { "type": "string", "maxLength": 64 },
+        "kind": { "type": "string", "enum": ["summary", "trends", "languages", "repositories", "monthly_report", "qa"] },
+        "prompt": { "type": "string", "maxLength": 500 },
+        "summary": { "type": "string", "maxLength": 4000 },
+        "observations": { "type": "array" },
+        "suggestions": { "type": "array" },
+        "dataCaveats": { "type": "string", "maxLength": 500 },
+        "includedPrivateData": { "type": "boolean" },
+        "model": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "username", "kind", "summary", "createdAt"]
+    },
+    "GeneratedCard": {
+      "title": "GeneratedCard",
+      "description": "Metadata and cache descriptor for a generated README SVG card.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "username": { "type": "string", "maxLength": 64 },
+        "cardType": { "type": "string", "maxLength": 32 },
+        "theme": { "type": "string", "maxLength": 32 },
+        "renderCount": { "type": "integer" },
+        "lastRenderedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "username", "cardType"]
+    },
+    "CardConfiguration": {
+      "title": "CardConfiguration",
+      "description": "Saved README Studio card preset configuration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "cardType": { "type": "string", "maxLength": 32 },
+        "theme": { "type": "string", "maxLength": 32 },
+        "accent": { "type": "string", "maxLength": 16 },
+        "compact": { "type": "boolean" },
+        "hideBorder": { "type": "boolean" },
+        "showIcons": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "cardType", "theme"]
+    },
+    "SyncJob": {
+      "title": "SyncJob",
+      "description": "Idempotent GitHub synchronization job log.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "username": { "type": "string", "maxLength": 64 },
+        "trigger": { "type": "string", "enum": ["initial", "manual", "cron"] },
+        "status": { "type": "string", "enum": ["pending", "running", "completed", "failed"] },
+        "itemsSynced": { "type": "integer" },
+        "errorMessage": { "type": "string", "maxLength": 500 },
+        "startedAt": { "type": "string", "format": "date-time" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "trigger", "status", "startedAt"]
+    },
+    "ApiKey": {
+      "title": "ApiKey",
+      "description": "Hashed developer API key for elevated Public API rate limits.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 80 },
+        "prefix": { "type": "string", "maxLength": 16 },
+        "keyHash": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["active", "revoked"] },
+        "lastUsedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "prefix", "keyHash", "status", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable audit event for security-sensitive actions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "action": { "type": "string", "maxLength": 80 },
+        "target": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "action", "createdAt"]
+    },
+    "UserPrivacySettings": {
+      "title": "UserPrivacySettings",
+      "description": "User-controlled visibility and AI processing preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "publicProfileEnabled": { "type": "boolean" },
+        "showStreaks": { "type": "boolean" },
+        "showContributions": { "type": "boolean" },
+        "showLanguages": { "type": "boolean" },
+        "showRepositories": { "type": "boolean" },
+        "showAchievements": { "type": "boolean" },
+        "showActivityScore": { "type": "boolean" },
+        "showAiSummariesPublicly": { "type": "boolean" },
+        "allowAiProcessing": { "type": "boolean" },
+        "includePrivateInAi": { "type": "boolean" },
+        "timezone": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "publicProfileEnabled", "allowAiProcessing"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User account records keyed by internal user ID."
+    },
+    "/developerProfiles/{username}": {
+      "schema": { "$ref": "#/entities/DeveloperProfile" },
+      "description": "Publicly queryable developer summary keyed by lowercase GitHub username."
+    },
+    "/githubConnections/{userId}": {
+      "schema": { "$ref": "#/entities/GitHubConnection" },
+      "description": "Server-only encrypted GitHub OAuth credentials."
+    },
+    "/repositories/{repoId}": {
+      "schema": { "$ref": "#/entities/Repository" },
+      "description": "Normalized GitHub repositories belonging to a user."
+    },
+    "/repositoryLanguages/{langId}": {
+      "schema": { "$ref": "#/entities/RepositoryLanguage" },
+      "description": "Language byte metrics per repository."
+    },
+    "/contributionSnapshots/{snapshotId}": {
+      "schema": { "$ref": "#/entities/ContributionSnapshot" },
+      "description": "Yearly contribution totals and streak snapshots."
+    },
+    "/contributionDays/{dayId}": {
+      "schema": { "$ref": "#/entities/ContributionDay" },
+      "description": "Daily contribution counts for calendar and galaxy views."
+    },
+    "/activityEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/ActivityEvent" },
+      "description": "Chronological timeline events deduplicated by deterministic ID."
+    },
+    "/developerMetrics/{userId}": {
+      "schema": { "$ref": "#/entities/DeveloperMetric" },
+      "description": "Aggregated developer analytics and explainable activity index."
+    },
+    "/achievements/{achievementId}": {
+      "schema": { "$ref": "#/entities/Achievement" },
+      "description": "Global achievement catalog definitions."
+    },
+    "/userAchievements/{uaId}": {
+      "schema": { "$ref": "#/entities/UserAchievement" },
+      "description": "Unlocked user achievement records."
+    },
+    "/aiInsights/{insightId}": {
+      "schema": { "$ref": "#/entities/AIInsight" },
+      "description": "Generated Gemini AI developer insights."
+    },
+    "/generatedCards/{cardId}": {
+      "schema": { "$ref": "#/entities/GeneratedCard" },
+      "description": "SVG card usage and metadata records."
+    },
+    "/cardConfigurations/{configId}": {
+      "schema": { "$ref": "#/entities/CardConfiguration" },
+      "description": "Saved README Studio card configurations."
+    },
+    "/syncJobs/{jobId}": {
+      "schema": { "$ref": "#/entities/SyncJob" },
+      "description": "GitHub sync job execution history."
+    },
+    "/apiKeys/{keyId}": {
+      "schema": { "$ref": "#/entities/ApiKey" },
+      "description": "SHA-256 hashed developer API keys."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Security audit log entries."
+    },
+    "/userPrivacySettings/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivacySettings" },
+      "description": "Privacy and visibility flags per user."
+    }
+  }
+}
