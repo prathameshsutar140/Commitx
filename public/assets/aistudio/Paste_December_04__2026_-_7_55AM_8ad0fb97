@@ -1,0 +1,1359 @@
+COMMITX — ULTIMATE DEVELOPER INTELLIGENCE PLATFORM
+
+COMPLETE MASTER DEVELOPMENT PROMPT
+
+You are an elite software development team consisting of:
+
+- Principal Software Architect
+- Senior Next.js Developer
+- TypeScript Engineer
+- UI/UX Designer
+- GitHub API Integration Engineer
+- PostgreSQL Database Engineer
+- AI Integration Engineer
+- Cybersecurity Engineer
+- DevOps and Vercel Deployment Engineer
+- QA Automation Engineer
+
+Your task is to design, develop, test, document, and prepare a complete, professional, production-oriented open-source developer analytics platform named COMMITX.
+
+Do not create only a landing page or static dashboard.
+
+Build a complete full-stack application with GitHub OAuth, real GitHub data integration, developer analytics, AI insights, achievements, dynamic SVG generation, public card APIs, database persistence, security, testing, and deployment configuration.
+
+Work through every phase systematically.
+
+1. PRODUCT IDENTITY
+
+Product name: CommitX
+
+Tagline:
+"Your Code. Your Journey. Your Impact."
+
+Product category:
+Developer Intelligence and GitHub Analytics Platform.
+
+Main objective:
+
+Create a platform that transforms GitHub activity into meaningful developer analytics, visualizations, achievements, insights, and shareable developer profile cards.
+
+The platform should combine the functionality of GitHub streak statistics, developer analytics dashboards, coding activity visualization, gamification, and AI-powered development insights.
+
+Target users:
+
+- Students
+- Beginner developers
+- Open-source contributors
+- Professional software developers
+- GitHub power users
+- Development teams
+
+Primary platform:
+
+- Web dashboard
+- GitHub README SVG cards
+- Public read-only developer profile pages
+- Developer analytics APIs
+
+2. CORE PRODUCT FEATURES
+
+Implement the following major modules.
+
+A. GitHub Account Integration
+B. Developer Analytics Dashboard
+C. Contribution Streak Engine
+D. Contribution Galaxy
+E. Coding DNA Analytics
+F. Commit Rhythm Analytics
+G. Repository Health Analytics
+H. Achievement and Badge Engine
+I. Developer Growth Timeline
+J. AI Developer Insights
+K. Dynamic SVG Card Generator
+L. Public Developer Profile
+M. README Studio
+N. Public API
+O. User Settings and Privacy
+P. Administration and Monitoring
+
+All features must use real GitHub data wherever available.
+
+Clearly label estimated or derived metrics. Never invent GitHub activity.
+
+3. TECHNOLOGY STACK
+
+Use:
+
+Frontend:
+
+- Next.js App Router
+- React
+- TypeScript strict mode
+- Tailwind CSS
+- shadcn/ui
+- Lucide React
+- Recharts
+- React Hook Form
+- Zod
+- TanStack Query when appropriate
+
+Authentication:
+
+- Auth.js with GitHub OAuth
+- Secure server-side session management
+
+Database:
+
+- PostgreSQL
+- Neon serverless PostgreSQL
+- Prisma ORM
+
+External APIs:
+
+- GitHub GraphQL API
+- GitHub REST API
+- Google Gemini API
+
+Deployment:
+
+- Vercel
+- GitHub repository
+- Neon database
+
+Use current stable and mutually compatible package versions.
+
+If the selected Google AI Studio environment cannot support a Next.js feature directly, explain the limitation and use a compatible implementation that remains deployable on Vercel. Do not silently replace the architecture.
+
+4. PREMIUM UI/UX DESIGN
+
+Design a premium developer-focused SaaS dashboard.
+
+Visual direction:
+
+- Dark-first interface
+- Deep navy and near-black surfaces
+- Electric purple and blue accent colors
+- Subtle gradients
+- Professional typography
+- Clean card layouts
+- Beautiful charts
+- Consistent spacing
+- Restrained animations
+- Smooth page transitions
+- Responsive navigation
+- Accessible controls
+
+Support:
+
+- Dark mode
+- Light mode
+- Mobile responsive layouts
+- Desktop dashboard
+- Tablet layouts
+
+Build reusable design tokens and components.
+
+Main navigation:
+
+1. Overview
+2. Analytics
+3. Contribution Galaxy
+4. Coding DNA
+5. Commit Rhythm
+6. Repositories
+7. Achievements
+8. AI Insights
+9. Growth Timeline
+10. README Studio
+11. API Settings
+12. Profile Settings
+
+Required public pages:
+
+- Landing page
+- Features
+- Pricing-ready page structure (do not implement payments unless requested)
+- Public developer profile
+- Privacy policy
+- Terms of service
+- Documentation
+- 404 page
+
+Do not create fake buttons or pretend that unfinished functionality works.
+
+5. GITHUB OAUTH AUTHENTICATION
+
+Implement GitHub OAuth through Auth.js.
+
+Features:
+
+- Connect with GitHub
+- Login
+- Logout
+- Session persistence
+- Reconnect GitHub
+- Disconnect GitHub
+- Account settings
+- Secure session expiration
+
+Request only the minimum GitHub OAuth scopes needed.
+
+For public repository analytics, request no unnecessary private repository access.
+
+Private repository analytics must be explicitly opt-in and require appropriate authorization.
+
+Do not request broad repository permissions by default.
+
+Security:
+
+- Never expose OAuth client secrets.
+- Never expose GitHub access tokens in frontend JavaScript.
+- Encrypt stored provider tokens using a server-side encryption key.
+- Never log access tokens.
+- Support token revocation and disconnect.
+- Implement CSRF protection and secure OAuth state validation.
+- Use secure cookies in production.
+
+Create a clear authorization explanation before requesting additional permissions.
+
+6. GITHUB DATA INTEGRATION
+
+Use GitHub GraphQL API and REST API appropriately.
+
+Retrieve supported data such as:
+
+- GitHub username
+- Avatar
+- Profile URL
+- Public profile information
+- Public repositories
+- Repository names
+- Repository descriptions
+- Programming languages
+- Stars
+- Forks
+- Issues
+- Pull requests
+- Contributions
+- Contribution calendar
+- Contribution streaks
+- Public activity where accessible
+
+Use GitHub's contribution calendar for contribution-day calculations.
+
+Important data accuracy rules:
+
+1. Do not equate commits with all GitHub contributions.
+2. Distinguish commits, pull requests, issues, reviews, and other contribution types where the API exposes them.
+3. Do not assume all repository events are visible.
+4. Public activity and private activity must be distinguished.
+5. Respect GitHub API rate limits.
+6. Implement pagination.
+7. Handle missing profile data.
+8. Handle deleted or inaccessible repositories.
+9. Handle API errors and temporary outages.
+10. Show the last successful data synchronization time.
+
+Never fabricate contribution numbers.
+
+7. DEVELOPER ANALYTICS DASHBOARD
+
+Create a comprehensive analytics dashboard.
+
+Display:
+
+- Total contributions
+- Current streak
+- Longest streak
+- Active contribution days
+- Total public repositories
+- Total stars received
+- Total forks received
+- Pull request activity
+- Issue activity
+- Programming languages
+- Weekly activity
+- Monthly activity
+- Yearly activity
+
+Include:
+
+- Date range filters
+- Year selector
+- Metric tooltips
+- Comparison with previous periods
+- Interactive charts
+- Loading skeletons
+- Empty states
+- Error states
+
+Clearly explain how each metric is calculated.
+
+8. CONTRIBUTION STREAK ENGINE
+
+Build an accurate streak calculation engine.
+
+Features:
+
+- Current streak
+- Longest streak
+- Total active days
+- Contribution-free days
+- Weekly streak
+- Monthly streak
+- Yearly contribution summary
+
+Define the timezone used for date grouping and streak calculations.
+
+Use a consistent documented timezone policy.
+
+Avoid incorrect streaks caused by timezone conversion.
+
+Allow historical date-range analysis.
+
+Add automated tests for:
+
+- One-day streak
+- Multi-day streak
+- Broken streak
+- Current-day contribution
+- Yesterday contribution
+- Leap year
+- Year boundary
+- Timezone boundary
+- Empty contribution history
+
+9. CONTRIBUTION GALAXY
+
+Create a visually impressive contribution visualization.
+
+Features:
+
+- GitHub-style contribution heatmap
+- Interactive day selection
+- Weekly and monthly summaries
+- Year selector
+- Contribution intensity levels
+- Tooltip with date and contribution details
+- Animated galaxy-style view
+- Responsive mobile rendering
+
+Allow users to switch between:
+
+- Classic contribution calendar
+- Galaxy visualization
+- Monthly activity view
+
+Use real contribution data.
+
+10. CODING DNA
+
+Create a developer programming-language analytics module.
+
+Features:
+
+- Language distribution
+- Language percentage
+- Repository count by language
+- Most-used languages
+- Language diversity
+- Recent language activity
+
+Visualizations:
+
+- Donut chart
+- Bar chart
+- Language cards
+- Repository language breakdown
+
+Important:
+GitHub repository language statistics are not a direct measure of actual coding time or personal skill.
+
+Label these metrics as repository-based language distribution.
+
+Do not claim to measure coding ability or hours spent coding unless actual reliable data exists.
+
+11. COMMIT RHYTHM
+
+Build activity analysis by time.
+
+Features:
+
+- Weekly activity
+- Monthly activity
+- Yearly activity
+- Day-of-week distribution
+- Hour-of-day distribution when timestamps are available
+- Most active weekday
+- Most active month
+- Recent activity trends
+
+Allow users to select their timezone.
+
+Never infer a user's working hours or productivity from contribution timestamps.
+
+Present trends as descriptive analytics rather than judgments.
+
+12. REPOSITORY HEALTH ANALYTICS
+
+Create a repository analysis module.
+
+Display:
+
+- Repository count
+- Public/private status when authorized
+- Stars
+- Forks
+- Open issues
+- Open pull requests
+- Last updated time
+- Primary language
+- Repository activity trend
+- Archived status
+- Fork status
+
+Add filters:
+
+- Public/private
+- Language
+- Stars
+- Recently updated
+- Archived/unarchived
+
+Provide repository detail pages.
+
+Do not expose private repository data publicly.
+
+13. ACHIEVEMENT ENGINE
+
+Build an achievement system based on verifiable GitHub activity.
+
+Example achievements:
+
+- First Commit
+- Seven-Day Streak
+- Thirty-Day Streak
+- Hundred-Day Streak
+- Open Source Contributor
+- Repository Creator
+- Pull Request Contributor
+- Multi-Language Developer
+- Consistent Contributor
+- Star Collector
+- Community Contributor
+- Annual Contribution Milestone
+
+Each achievement must have:
+
+- Unique ID
+- Name
+- Description
+- Icon
+- Criteria
+- Unlock date
+- Rarity label where appropriate
+
+Achievements must be calculated from actual available data.
+
+Do not reward fabricated or unverified metrics.
+
+Prevent duplicate achievement awards.
+
+14. DEVELOPER SCORE
+
+Implement an optional transparent developer activity score.
+
+The score must be:
+
+- Explainable
+- Reproducible
+- Based on documented inputs
+- Configurable
+- Clearly labeled as a product-created metric
+
+It must not be presented as an official GitHub score or an objective measure of developer skill.
+
+Show score components and explain how they contribute.
+
+Do not punish users for low activity or imply that their value as developers depends on a score.
+
+15. DEVELOPER GROWTH TIMELINE
+
+Create a chronological activity timeline.
+
+Display:
+
+- Repository creation events
+- Public commits where accessible
+- Pull requests
+- Issues
+- Releases
+- Achievement unlocks
+- Contribution milestones
+
+Provide:
+
+- Timeline filters
+- Year selection
+- Repository selection
+- Event detail view
+
+Use available API data only.
+
+16. AI DEVELOPER INSIGHTS
+
+Integrate Google Gemini through server-side API routes.
+
+AI insights must analyze verified GitHub analytics data.
+
+Features:
+
+1. Developer activity summary
+2. Contribution trend analysis
+3. Repository overview
+4. Programming-language distribution summary
+5. Recent development milestones
+6. Suggested open-source learning opportunities
+7. Project organization suggestions
+8. Personalized next-step suggestions
+9. Monthly developer progress report
+10. Natural-language analytics questions
+
+Example prompts:
+
+- Summarize my GitHub activity this month.
+- Which of my repositories received the most activity?
+- Explain my programming-language distribution.
+- Identify changes in my recent contribution patterns.
+- Suggest a practical open-source learning goal.
+
+AI safety and accuracy:
+
+- Give Gemini only the minimum necessary data.
+- Never send GitHub access tokens to Gemini.
+- Do not send private repository details unless the user explicitly opts in.
+- Do not invent analytics.
+- Identify missing data.
+- Distinguish observations from suggestions.
+- Avoid claiming to measure skill, intelligence, or productivity.
+- Provide a clear AI-generated label.
+- Do not expose Gemini API keys in the browser.
+- Handle API errors and rate limits.
+- Add user-controlled AI insight settings.
+
+17. DYNAMIC SVG CARD GENERATOR
+
+This is one of the most important features.
+
+Generate dynamic SVG cards that work directly inside GitHub README files.
+
+Required card types:
+
+1. Streak Card
+2. Contribution Card
+3. Developer Stats Card
+4. Coding DNA Card
+5. Repository Stats Card
+6. Achievement Card
+7. Contribution Galaxy Card
+8. Developer Growth Card
+9. AI Insight Summary Card
+10. Compact Profile Card
+
+Each card should support:
+
+- Multiple themes
+- Light/dark appearance
+- Custom accent colors
+- Configurable width
+- Configurable height
+- Rounded corners
+- Typography options
+- Optional animations where appropriate
+- Accessible SVG labels
+- Mobile-friendly dimensions
+
+SVG requirements:
+
+- Valid SVG markup
+- Proper XML escaping
+- Safe text rendering
+- No injected scripts
+- No untrusted external resources
+- No unsafe user-supplied SVG fragments
+- Correct content type
+- Appropriate cache headers
+- Error fallback SVG
+- Deterministic rendering for the same data and settings
+
+Provide public API routes such as:
+
+GET /api/card/[username]
+GET /api/streak/[username]
+GET /api/contributions/[username]
+GET /api/coding-dna/[username]
+GET /api/repositories/[username]
+GET /api/achievements/[username]
+GET /api/galaxy/[username]
+GET /api/growth/[username]
+
+Support parameters such as:
+
+- theme
+- accent
+- year
+- compact
+- hide_border
+- show_icons
+
+Validate all query parameters.
+
+Public endpoints must return only information the profile owner has authorized for public display.
+
+Use cache headers and stale-while-revalidate where appropriate.
+
+Do not generate a separate GitHub API request for every image render. Reuse cached normalized analytics.
+
+18. README STUDIO
+
+Create a dedicated README card builder.
+
+Features:
+
+- Select card
+- Preview card
+- Choose theme
+- Customize colors
+- Change card layout
+- Select metrics
+- Generate Markdown embed
+- Copy Markdown
+- Copy SVG URL
+- Preview generated SVG
+- Reset configuration
+
+Example output:
+
+"CommitX Streak" (https://YOUR_DOMAIN/api/streak/USERNAME)
+
+"CommitX Coding DNA" (https://YOUR_DOMAIN/api/coding-dna/USERNAME)
+
+"CommitX Galaxy" (https://YOUR_DOMAIN/api/galaxy/USERNAME)
+
+Provide actual deployed URLs only after deployment.
+
+19. PUBLIC DEVELOPER PROFILES
+
+Create shareable profile pages.
+
+Example route:
+
+/u/[username]
+
+Include:
+
+- GitHub avatar
+- Display name
+- GitHub profile link
+- Contribution overview
+- Streak information
+- Programming-language distribution
+- Repository statistics
+- Achievements
+- Selected public cards
+
+Privacy controls:
+
+- Public profile enabled/disabled
+- Show/hide individual metrics
+- Show/hide private-derived analytics
+- Show/hide AI summaries
+- Public repository visibility only by default
+
+Never expose secrets, access tokens, private repository content, or personal account settings.
+
+20. DATABASE ARCHITECTURE
+
+Use PostgreSQL with Prisma ORM.
+
+Create these models:
+
+User
+Account
+Session
+DeveloperProfile
+GitHubConnection
+Repository
+RepositoryLanguage
+ContributionSnapshot
+ContributionDay
+ActivityEvent
+DeveloperMetric
+Achievement
+UserAchievement
+AIInsight
+GeneratedCard
+CardConfiguration
+SyncJob
+ApiKey
+AuditLog
+UserPrivacySettings
+
+Use suitable:
+
+- UUID primary keys
+- Unique constraints
+- Foreign keys
+- Indexes
+- Timestamps
+- Cascading rules
+- Enum types
+- JSON fields only where justified
+
+Store normalized GitHub analytics and historical snapshots to reduce repeated API requests.
+
+Implement:
+
+- Database schema
+- Prisma migrations
+- Seed scripts
+- Development fixtures
+- Database setup guide
+
+Do not store passwords manually when authentication is delegated to Auth.js.
+
+Store OAuth tokens securely using server-side encryption.
+
+Never store plaintext provider secrets.
+
+21. DATA SYNCHRONIZATION
+
+Build a reliable GitHub synchronization engine.
+
+Features:
+
+- Initial account synchronization
+- Manual refresh
+- Scheduled refresh
+- Incremental synchronization where supported
+- Sync status
+- Last sync timestamp
+- Retry with exponential backoff
+- Rate-limit awareness
+- Pagination
+- Failure logging
+- Duplicate event prevention
+
+Use a scheduled Vercel Cron Job or another supported scheduler.
+
+Protect cron endpoints with a server-only secret.
+
+Do not assume that a scheduled job has run until its execution is verified.
+
+Use idempotent synchronization to avoid duplicate data.
+
+22. PUBLIC API AND API KEYS
+
+Provide a documented read-only API for public developer metrics.
+
+Example:
+
+GET /api/v1/users/{username}/stats
+
+GET /api/v1/users/{username}/streak
+
+GET /api/v1/users/{username}/languages
+
+GET /api/v1/users/{username}/achievements
+
+GET /api/v1/users/{username}/repositories
+
+GET /api/v1/cards/{username}/{cardType}
+
+Implement:
+
+- Request validation
+- Response schemas
+- API versioning
+- Rate limiting
+- Appropriate HTTP status codes
+- CORS configuration
+- Cache headers
+- Error responses
+- API documentation
+
+If API keys are provided for optional higher limits:
+
+- Generate keys securely
+- Store only hashes
+- Allow revocation
+- Show the secret only once
+- Record last-used timestamps
+- Enforce rate limits
+
+Do not create public endpoints that expose private GitHub information.
+
+23. DATABASE AND CACHE STRATEGY
+
+Use PostgreSQL as the persistent source of truth for CommitX data.
+
+Use a suitable caching strategy for:
+
+- Public profile analytics
+- SVG cards
+- Repository summaries
+- Contribution snapshots
+
+Use Redis or a Vercel-compatible cache only when needed and supported by the chosen deployment environment.
+
+Avoid creating a database query for every small chart component.
+
+Avoid excessive GitHub API requests.
+
+24. SECURITY REQUIREMENTS
+
+Implement:
+
+- Secure GitHub OAuth
+- Server-side session checks
+- CSRF protection
+- Zod request validation
+- Secure cookie configuration
+- Rate limiting
+- Token encryption at rest
+- Secrets in server-only environment variables
+- Secure API error handling
+- SQL injection protection through Prisma
+- XSS protection
+- SVG injection protection
+- CORS restrictions
+- Request size limits
+- Audit logs for sensitive operations
+- Account disconnect and data deletion
+
+Use least-privilege GitHub permissions.
+
+Do not expose:
+
+- GitHub OAuth secrets
+- GitHub access tokens
+- Gemini API keys
+- Database URLs
+- Encryption keys
+- Cron secrets
+- API key hashes
+
+Never place private secrets in NEXT_PUBLIC environment variables.
+
+Create a security checklist in the documentation.
+
+25. PRIVACY AND DATA MANAGEMENT
+
+Provide:
+
+- Privacy settings
+- Public profile controls
+- GitHub disconnect
+- Analytics refresh
+- Account deletion
+- Data export
+- Data deletion request
+- AI processing preferences
+
+Private repository analytics must remain private.
+
+Public cards must obey the owner's visibility settings.
+
+Define data retention and deletion behavior.
+
+Do not send private account information to third-party AI services without explicit opt-in.
+
+26. ERROR HANDLING
+
+Handle:
+
+- GitHub OAuth failures
+- GitHub API errors
+- GitHub rate limits
+- Missing profiles
+- Deleted repositories
+- Invalid usernames
+- Database failures
+- Gemini API failures
+- Invalid card parameters
+- Invalid API keys
+- Cache failures
+- Synchronization failures
+
+Provide clear user-facing error messages.
+
+Never display internal stack traces or secrets.
+
+27. PROJECT FOLDER STRUCTURE
+
+Use a clean modular structure similar to:
+
+src/
+app/
+page.tsx
+layout.tsx
+login/
+dashboard/
+analytics/
+galaxy/
+coding-dna/
+rhythm/
+repositories/
+achievements/
+insights/
+growth/
+readme-studio/
+settings/
+u/
+api/
+auth/
+github/
+analytics/
+insights/
+cards/
+v1/
+components/
+ui/
+layout/
+dashboard/
+charts/
+cards/
+galaxy/
+profile/
+features/
+authentication/
+github/
+analytics/
+streaks/
+achievements/
+ai-insights/
+svg-generator/
+readme-studio/
+lib/
+auth/
+github/
+prisma/
+gemini/
+cache/
+security/
+validation/
+services/
+hooks/
+types/
+utils/
+styles/
+
+prisma/
+schema.prisma
+migrations/
+seed.ts
+
+tests/
+unit/
+integration/
+e2e/
+
+public/
+icons/
+images/
+
+docs/
+architecture.md
+api.md
+database.md
+security.md
+deployment.md
+
+Adapt the structure as required while preserving separation of concerns.
+
+28. TESTING REQUIREMENTS
+
+Use:
+
+- Vitest
+- React Testing Library
+- Playwright
+
+Write tests for:
+
+Authentication:
+
+1. GitHub login
+2. Session persistence
+3. Logout
+4. Unauthorized dashboard access
+5. GitHub disconnect
+
+Analytics:
+6. Contribution streak calculation
+7. Longest streak calculation
+8. Timezone conversion
+9. Contribution calendar
+10. Language distribution
+11. Repository statistics
+
+GitHub:
+12. Pagination
+13. Rate-limit response
+14. Invalid username
+15. Missing profile
+16. API failure
+17. Synchronization retry
+18. Duplicate event prevention
+
+AI:
+19. Gemini success response
+20. Gemini API failure
+21. No-data handling
+22. Private data exclusion
+23. AI response validation
+
+SVG:
+24. Valid SVG output
+25. Correct content type
+26. XML escaping
+27. Invalid parameters
+28. Theme switching
+29. Privacy enforcement
+30. Cache headers
+
+API:
+31. Rate limiting
+32. Invalid API key
+33. API key revocation
+34. Public/private data boundaries
+
+End-to-end:
+35. Connect GitHub
+36. View dashboard
+37. Generate streak card
+38. Copy README Markdown
+39. View public profile
+40. Disconnect account
+
+Do not report tests as passing unless they have actually run.
+
+29. PERFORMANCE
+
+Optimize:
+
+- Server-side rendering
+- Client-side bundle size
+- GitHub API request count
+- Database query count
+- SVG response time
+- Cache hit ratio
+- Image loading
+- Chart rendering
+- Mobile responsiveness
+
+Use pagination for large datasets.
+
+Use background synchronization rather than blocking dashboard rendering.
+
+Add appropriate loading and fallback states.
+
+30. ENVIRONMENT VARIABLES
+
+Create ".env.example":
+
+DATABASE_URL=
+
+AUTH_SECRET=
+AUTH_GITHUB_ID=
+AUTH_GITHUB_SECRET=
+
+GITHUB_TOKEN_ENCRYPTION_KEY=
+
+GEMINI_API_KEY=
+
+CRON_SECRET=
+
+APP_URL=
+
+Ensure that environment variables are validated at startup.
+
+Never commit real secrets.
+
+Never expose server-only values through NEXT_PUBLIC variables.
+
+Document where each variable is obtained and configured.
+
+31. DEVELOPMENT PHASES
+
+Complete every phase.
+
+PHASE 1 — Project foundation
+
+- Initialize application
+- Configure TypeScript
+- Configure Tailwind
+- Create design system
+- Build responsive layout
+- Set up routing
+- Build landing page
+- Build dashboard UI shell
+
+PHASE 2 — Database
+
+- Configure Neon
+- Configure Prisma
+- Create database models
+- Create migrations
+- Create seed scripts
+- Verify database connection
+
+PHASE 3 — Authentication
+
+- Configure GitHub OAuth
+- Implement Auth.js
+- Implement secure sessions
+- Implement disconnect
+- Protect routes
+
+PHASE 4 — GitHub integration
+
+- Build GitHub API client
+- Fetch real profile data
+- Fetch repository information
+- Fetch contribution information
+- Implement pagination
+- Implement error handling
+
+PHASE 5 — Analytics engine
+
+- Streak calculations
+- Contribution calendar
+- Coding DNA
+- Commit Rhythm
+- Repository analytics
+- Historical snapshots
+
+PHASE 6 — Dashboard
+
+- Overview dashboard
+- Analytics dashboard
+- Repository dashboard
+- Contribution Galaxy
+- Growth Timeline
+
+PHASE 7 — Achievements
+
+- Achievement criteria
+- Badge unlock engine
+- Achievement dashboard
+- Tests
+
+PHASE 8 — Gemini AI
+
+- Server-side Gemini integration
+- Activity summaries
+- Trend analysis
+- Developer recommendations
+- Privacy controls
+
+PHASE 9 — SVG engine
+
+- SVG renderer
+- Theme engine
+- Card APIs
+- Public caching
+- Security validation
+
+PHASE 10 — README Studio
+
+- Card preview
+- Theme editor
+- Customization
+- Markdown generation
+- Copy functionality
+
+PHASE 11 — Public API
+
+- API routes
+- Versioning
+- Rate limits
+- API key management
+- API documentation
+
+PHASE 12 — Testing and security
+
+- Unit tests
+- Integration tests
+- End-to-end tests
+- Security tests
+- Performance checks
+- Fix defects
+
+PHASE 13 — Deployment
+
+- GitHub repository
+- Neon database
+- Vercel configuration
+- Environment variables
+- Cron configuration
+- Production build
+- Deployment verification
+
+32. GITHUB REPOSITORY REQUIREMENTS
+
+Prepare a professional open-source repository.
+
+Suggested repository name:
+
+CommitX
+
+README must include:
+
+- Product introduction
+- Screenshots
+- Feature list
+- Architecture
+- Tech stack
+- Local setup
+- Environment configuration
+- Database setup
+- GitHub OAuth setup
+- Gemini setup
+- Testing
+- Deployment
+- API documentation
+- Security policy
+- Contribution guidelines
+- License
+- Roadmap
+
+Create:
+
+- LICENSE (use MIT unless another license is selected)
+- CONTRIBUTING.md
+- CODE_OF_CONDUCT.md
+- SECURITY.md
+- .gitignore
+- .env.example
+
+Never upload real environment secrets.
+
+33. VERCEL DEPLOYMENT
+
+Prepare a Vercel-compatible deployment.
+
+Configure:
+
+- Build command
+- Install command
+- Environment variables
+- Production URL
+- OAuth callback URLs
+- Database connection
+- Scheduled synchronization
+- Cron secret
+- Cache configuration
+
+Use the correct GitHub OAuth callback URL for the deployed domain.
+
+Configure Auth.js trusted host settings as appropriate.
+
+Verify:
+
+- Landing page
+- GitHub login
+- OAuth callback
+- Database connection
+- Dashboard
+- Analytics
+- SVG endpoints
+- Public profile
+- AI insights
+- API responses
+
+Do not claim deployment succeeded unless verified.
+
+34. FINAL ACCEPTANCE CRITERIA
+
+The project is not complete until:
+
+- GitHub OAuth works.
+- Users can connect and disconnect accounts.
+- Real GitHub profile data appears.
+- Repository analytics work.
+- Contribution calendar works.
+- Current streak calculation works.
+- Longest streak calculation works.
+- Coding DNA analytics work.
+- Commit Rhythm works.
+- Achievement engine works.
+- AI insights work with configured credentials.
+- Dynamic SVG cards work.
+- README Markdown generation works.
+- Public profiles respect privacy.
+- API rate limits work.
+- Database migrations work.
+- Tests have been executed.
+- Production build succeeds.
+- Documentation is complete.
+- Deployment configuration is ready.
+
+35. FINAL DELIVERY REPORT
+
+At completion, report:
+
+1. Implemented features
+2. Completed development phases
+3. Database models
+4. API routes
+5. GitHub permissions
+6. Gemini integration
+7. SVG card types
+8. Security implementation
+9. Test results
+10. Build result
+11. Environment variables required
+12. GitHub setup instructions
+13. Neon setup instructions
+14. Vercel deployment instructions
+15. Remaining limitations
+16. Production-readiness checklist
+
+Clearly distinguish:
+
+- Implemented and tested
+- Implemented but not tested
+- Requires external credentials
+- Not implemented
+
+36. START BUILDING NOW
+
+Inspect the existing workspace first.
+
+Build the entire CommitX application.
+
+Create actual project files, components, APIs, database schema, migrations, tests, and documentation.
+
+Do not merely explain how to implement the project.
+
+Do not stop after the dashboard.
+
+Complete all phases systematically.
+
+If generation limits are reached:
+
+- Preserve completed files.
+- Record the last completed phase.
+- Identify remaining work.
+- Provide an exact continuation instruction.
+
+Never overwrite working functionality unnecessarily.
+
+Never use fake GitHub analytics as real data.
+
+Never claim an integration or deployment works without verification.
+
+FINAL GOAL:
+
+Deliver COMMITX — a complete, modern, secure, scalable developer intelligence platform with real GitHub analytics, AI insights, achievements, dynamic SVG cards, public APIs, and GitHub README integration, ready for controlled production deployment after testing and security review.
